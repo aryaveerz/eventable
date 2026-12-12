@@ -1,0 +1,7 @@
+{
+  "name": "eventable-workspace",
+  "private": true,
+  "scripts": {
+    "test": "npm --prefix frontend test"
+  }
+}

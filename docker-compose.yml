@@ -1,0 +1,55 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: eventable-backend
+    env_file:
+      - ./backend/.env
+    environment:
+      - ALLOWED_ORIGINS=http://localhost:5173,http://localhost:5174,http://localhost:5175
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  user-portal:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        BUILD_MODE: user
+        VITE_API_BASE_URL: http://localhost:8000/api/v1
+    container_name: eventable-user-portal
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  admin-portal:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        BUILD_MODE: admin
+        VITE_API_BASE_URL: http://localhost:8000/api/v1
+    container_name: eventable-admin-portal
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  volunteer-portal:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        BUILD_MODE: volunteer
+        VITE_API_BASE_URL: http://localhost:8000/api/v1
+    container_name: eventable-volunteer-portal
+    ports:
+      - "5175:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

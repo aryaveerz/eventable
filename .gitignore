@@ -1,0 +1,42 @@
+# Dependencies & Build Artifacts
+node_modules/
+venv/
+.venv/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment Secrets
+.env
+backend/.env
+frontend/.env
+
+# Excluded Documentation & Internal Guides
+README.md
+backend/README.md
+frontend/README.md
+docs/
+frontend_phases/
+References/
+UI_References/
+backend/docs/
+backend/.github/
+backend/tools/
+backend/config/
+backend/CHECKLIST.md
+backend/MIGRATION_GUIDE.md
+backend/REORGANIZATION_COMPLETE.md
+backend/STRUCTURE.md
+backend/directory_tree.txt
+backend/verify_structure.py
+backend/docker-compose.yml
+backend/start.bat
+backend/pytest.ini
+
+# Excluded Test & Temporary Seed Files
+backend/tests/
+frontend/src/__tests__/
+frontend/src/lib/demoEvents.ts
+backend/scripts/
+scripts/cleanup_test_data.ps1

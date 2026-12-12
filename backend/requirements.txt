@@ -1,0 +1,30 @@
+# Core Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic[email]==2.5.0
+pydantic-settings==2.1.0
+
+# Database
+supabase>=2.15.0
+
+# Authentication & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+
+# AI Integration (Requires Python 3.11 or 3.12 for full functionality)
+# Note: Python 3.14 has protobuf compatibility issues
+google-generativeai>=0.3.1
+
+# Utilities
+python-dotenv==1.0.0
+httpx>=0.24.0
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+
+# Development
+black==23.11.0
+flake8==6.1.0
