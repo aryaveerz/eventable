@@ -149,7 +149,10 @@ export function AppRoutes({
         </>
       ) : isAdminOnly ? (
         <>
-          <Route path="/events" element={<Navigate to="/admin/events" replace />} />
+          <Route element={<PublicLayout />}>
+            <Route path="/events" element={<PublicEventsPage />} />
+            <Route path="/events/:eventId" element={<PublicEventDetailPage />} />
+          </Route>
           <Route path="*" element={<NotFoundView />} />
         </>
       ) : null}

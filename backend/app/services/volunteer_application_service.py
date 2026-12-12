@@ -128,17 +128,20 @@ class VolunteerApplicationService:
     @staticmethod
     async def _require_admin_event(event_id: str, admin: UserResponse) -> dict:
         validate_uuid(event_id, "event_id")
-        res = (
-            supabase.table("events")
-            .select("*")
-            .eq("id", event_id)
-            .eq("organization_id", admin.organization_id)
-            .single()
-            .execute()
-        )
+        try:
+            res = (
+                supabase.table("events")
+                .select("*")
+                .eq("id", event_id)
+                .eq("organization_id", admin.organization_id)
+                .limit(1)
+                .execute()
+            )
+        except Exception as e:
+            raise DatabaseError(f"Failed to look up event: {str(e)}")
         if not res.data:
             raise ResourceNotFoundError("Event", event_id)
-        return res.data
+        return res.data[0]
 
     @staticmethod
     async def get_admin_form_status(

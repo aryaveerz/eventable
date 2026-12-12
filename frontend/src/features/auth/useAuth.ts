@@ -124,6 +124,7 @@ export function useLogin() {
       return response.data;
     },
     onSuccess: (data) => {
+      queryClient.clear();
       setAuth(data.access_token, data.user);
       queryClient.setQueryData(["auth", "me"], data.user);
     },

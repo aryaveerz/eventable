@@ -1,7 +1,7 @@
 import { Calendar, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui";
-import { formatDateRange, formatPercent } from "@/lib/formatters";
+import { formatDateRange } from "@/lib/formatters";
 import type { PublicEventResponse } from "@/lib/types";
 import { getEventTimeStatus, type EventTimeStatus } from "./usePublic";
 
@@ -21,10 +21,6 @@ const TIME_STATUS_META: Record<
 export function PublicEventCard({ event }: PublicEventCardProps) {
   const timeStatus = getEventTimeStatus(event.start_date, event.end_date);
   const statusMeta = TIME_STATUS_META[timeStatus];
-  const clampedScore = Math.max(
-    0,
-    Math.min(100, Math.round(event.accessibility_score))
-  );
 
   return (
     <Link
@@ -72,34 +68,6 @@ export function PublicEventCard({ event }: PublicEventCardProps) {
             aria-hidden="true"
           />
           <span className="line-clamp-1">{event.location}</span>
-        </div>
-      </div>
-
-      <div className="mt-auto pt-5">
-        <div className="flex items-baseline justify-between gap-2 text-xs">
-          <span className="font-medium text-[#334155]">
-            Checklist completion:{" "}
-            <span className="font-data font-semibold text-[#0F172A]">
-              {formatPercent(clampedScore)}
-            </span>
-          </span>
-          <span className="font-data text-[#64748B]">
-            ({event.verified_requirements}/{event.total_requirements} verified)
-          </span>
-        </div>
-
-        <div
-          role="progressbar"
-          aria-label={`Checklist completion for ${event.title}`}
-          aria-valuenow={clampedScore}
-          aria-valuemin={0}
-          aria-valuemax={100}
-          className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#E2E8F0]"
-        >
-          <div
-            className="h-full rounded-full bg-[#1D4ED8] transition-[width] duration-300 motion-reduce:transition-none"
-            style={{ width: `${clampedScore}%` }}
-          />
         </div>
       </div>
       </div>

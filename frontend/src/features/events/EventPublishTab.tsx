@@ -10,7 +10,6 @@ import {
   Globe,
   MapPin,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import {
   Badge,
@@ -26,6 +25,7 @@ import { api } from "@/lib/api";
 import { PILLAR_META, PILLAR_ORDER } from "@/lib/constants";
 import { parseApiError } from "@/lib/errors";
 import { formatDateRange, formatPercent } from "@/lib/formatters";
+import { getUserPortalOrigin } from "@/lib/portal";
 import type {
   AccessibilityStats,
   EventResponse,
@@ -159,11 +159,11 @@ export function EventPublishTab({
   };
 
   const publicPath = `/events/${event.id}`;
+  const publicFullUrl = `${getUserPortalOrigin()}${publicPath}`;
 
   const handleCopyLink = async () => {
-    const fullUrl = `${window.location.origin}${publicPath}`;
     try {
-      await navigator.clipboard.writeText(fullUrl);
+      await navigator.clipboard.writeText(publicFullUrl);
       setCopied(true);
       setCopyAnnouncement("Link copied");
       window.setTimeout(() => setCopied(false), 2000);
@@ -345,13 +345,15 @@ export function EventPublishTab({
               <div className="rounded-md border border-[var(--status-pass-border)] bg-[var(--status-pass-bg)] p-3 text-sm text-[var(--status-pass-fg)]">
                 <p className="font-medium">Public Event Link</p>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                  <Link
-                    to={publicPath}
+                  <a
+                    href={publicFullUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-data text-xs underline"
                   >
-                    <span>{publicPath}</span>
+                    <span>{publicFullUrl}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
+                  </a>
 
                   <Button
                     type="button"

@@ -29,6 +29,7 @@ import { ZonesTab } from "@/features/zones/ZonesTab";
 import { useZoneTree } from "@/features/zones/useZones";
 import { parseApiError } from "@/lib/errors";
 import { formatDateRange, formatPercent } from "@/lib/formatters";
+import { getUserPortalOrigin } from "@/lib/portal";
 import { EventFormDrawer } from "./EventFormDrawer";
 import { EventOverviewTab } from "./EventOverviewTab";
 import { EventPublishTab } from "./EventPublishTab";
@@ -300,13 +301,15 @@ export function EventDetailPage() {
             Publish
           </Button>
 
-          <Link
-            to={`/events/${event.id}`}
+          <a
+            href={`${getUserPortalOrigin()}/events/${event.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             Public Link
-          </Link>
+          </a>
 
           <Button
             type="button"

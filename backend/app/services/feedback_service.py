@@ -84,7 +84,7 @@ class FeedbackService:
             insert_data = {
                 **feedback_data.model_dump(),
                 "event_id": event_id,
-                "submitted_at": datetime.utcnow().isoformat(),
+                "created_at": datetime.utcnow().isoformat(),
                 # AI analysis fields (populated in Phase 5)
                 "ai_category": None,
                 "ai_sentiment": None,
@@ -143,7 +143,7 @@ class FeedbackService:
             query = supabase.table("feedback")\
                 .select("*")\
                 .eq("event_id", event_id)\
-                .order("submitted_at", desc=True)\
+                .order("created_at", desc=True)\
                 .range(offset, offset + limit - 1)
             
             # Apply rating filters
@@ -229,7 +229,7 @@ class FeedbackService:
             # Get recent feedback (last 5)
             recent = sorted(
                 feedback_list,
-                key=lambda x: x["submitted_at"],
+                key=lambda x: x.get("created_at") or x.get("submitted_at") or "",
                 reverse=True
             )[:5]
             recent_feedback = [FeedbackResponse(**f) for f in recent]

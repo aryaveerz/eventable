@@ -30,7 +30,6 @@ import {
 import { parseApiError } from "@/lib/errors";
 import {
   formatDateRange,
-  formatDateTime,
   formatPercent,
 } from "@/lib/formatters";
 import type { AccessibilityPillar } from "@/lib/types";
@@ -165,12 +164,7 @@ export function PublicEventDetailPage() {
 
   const timeStatus = getEventTimeStatus(event.start_date, event.end_date);
   const statusMeta = TIME_STATUS_META[timeStatus];
-  const clampedScore = Math.max(
-    0,
-    Math.min(100, Math.round(event.accessibility_score))
-  );
   const failedCount = stats?.failed_requirements ?? 0;
-  const pendingCount = stats?.pending_requirements ?? 0;
 
   const checklistContent = (
     <div className="space-y-6">
@@ -531,63 +525,6 @@ export function PublicEventDetailPage() {
             </p>
           </div>
         ) : null}
-
-        <div className="mt-6 border-t border-[#E2E8F0] pt-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-sm font-medium text-[#334155]">
-              Checklist completion:{" "}
-              <span className="font-data text-base font-bold text-[#0F172A]">
-                {formatPercent(clampedScore)}
-              </span>
-            </span>
-            <span className="font-data text-xs text-[#64748B]">
-              {event.verified_requirements} / {event.total_requirements}{" "}
-              verified
-            </span>
-          </div>
-
-          <div
-            role="progressbar"
-            aria-label="Overall checklist completion"
-            aria-valuenow={clampedScore}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]"
-          >
-            <div
-              className="h-full rounded-full bg-[#1D4ED8] transition-[width] duration-300 motion-reduce:transition-none"
-              style={{ width: `${clampedScore}%` }}
-            />
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#475569]">
-            <div className="flex flex-wrap items-center gap-4">
-              <span>
-                Verified:{" "}
-                <strong className="font-data text-[#047857]">
-                  {stats?.verified_requirements ?? event.verified_requirements}
-                </strong>
-              </span>
-              <span>
-                Failed:{" "}
-                <strong className="font-data text-[#B91C1C]">
-                  {failedCount}
-                </strong>
-              </span>
-              <span>
-                Pending:{" "}
-                <strong className="font-data text-[#0F172A]">
-                  {pendingCount}
-                </strong>
-              </span>
-            </div>
-            {stats?.last_updated ? (
-              <span className="font-data text-[#64748B]">
-                Last updated: {formatDateTime(stats.last_updated)}
-              </span>
-            ) : null}
-          </div>
-        </div>
         </div>
       </section>
 

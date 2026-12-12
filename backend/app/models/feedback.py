@@ -9,7 +9,7 @@ This is anonymous by default but attendees can optionally provide their details.
 
 from datetime import datetime
 from typing import Optional
-from pydantic import BaseModel, Field, EmailStr, field_validator
+from pydantic import BaseModel, Field, EmailStr, field_validator, model_validator
 from app.utils.enums import AccessibilityPillar
 
 
@@ -83,6 +83,13 @@ class FeedbackResponse(FeedbackBase):
     ai_category: Optional[str] = None
     ai_sentiment: Optional[str] = None
     ai_confidence: Optional[float] = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def map_created_at_to_submitted_at(cls, values):
+        if isinstance(values, dict) and "submitted_at" not in values and "created_at" in values:
+            return {**values, "submitted_at": values["created_at"]}
+        return values
     
     class Config:
         from_attributes = True

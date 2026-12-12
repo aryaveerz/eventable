@@ -180,7 +180,7 @@ class AnalyticsService:
                 .select("*")\
                 .eq("event_id", event_id)\
                 .not_.is_("ai_category", "null")\
-                .order("submitted_at", desc=True)\
+                .order("created_at", desc=True)\
                 .range(offset, offset + limit - 1)
             
             # Apply filters
@@ -275,7 +275,7 @@ class AnalyticsService:
         query = supabase.table("feedback")\
             .select("*")\
             .eq("event_id", event_id)\
-            .order("submitted_at", desc=False)
+            .order("created_at", desc=False)
         
         if not force_reanalyze:
             # Only uncategorized feedback
